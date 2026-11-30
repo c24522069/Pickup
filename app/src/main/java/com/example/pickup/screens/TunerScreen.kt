@@ -1,5 +1,8 @@
 package com.example.pickup.screens
 
+import com.example.pickup.components.tuningLabel
+import com.example.pickup.components.noteLabel
+import androidx.compose.ui.platform.LocalResources
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -18,7 +21,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
@@ -38,6 +40,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -76,6 +79,7 @@ fun TunerScreen(
     tunerViewModel: TunerViewModel,
     modifier: Modifier = Modifier
 ) {
+    val res = LocalResources.current
     val tunings by tuningViewModel.tunings.collectAsStateWithLifecycle(initialValue = emptyList())
     val tunerTuningId by tuningViewModel.tunerTuningId.collectAsStateWithLifecycle()
     val state by tunerViewModel.state.collectAsStateWithLifecycle()
@@ -135,21 +139,20 @@ fun TunerScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                stringResource(R.string.tuner_title),
-                style = MaterialTheme.typography.headlineMedium,
-                modifier = Modifier.weight(1f)
-            )
-            DropdownField(
-                label = stringResource(R.string.label_tuning),
-                selectedText = tuning?.name ?: "",
-                options = tunings,
-                optionText = { it.name },
-                onOptionSelected = { tuningViewModel.selectTunerTuning(it.id) },
-                modifier = Modifier.width(180.dp)
-            )
-        }
+        Text(
+            stringResource(R.string.tuner_title),
+            style = MaterialTheme.typography.headlineMedium,
+            modifier = Modifier.fillMaxWidth()
+        )
+        // Full width so longer translated names (e.g. "Medio tono abajo") fit
+        DropdownField(
+            label = stringResource(R.string.label_tuning),
+            selectedText = tuning?.let { res.tuningLabel(it.name) } ?: "",
+            options = tunings,
+            optionText = { res.tuningLabel(it.name) },
+            onOptionSelected = { tuningViewModel.selectTunerTuning(it.id) },
+            modifier = Modifier.fillMaxWidth()
+        )
 
         if (tuning == null) return@Column
 
@@ -170,7 +173,7 @@ fun TunerScreen(
             )
         }
 
-        val notes = tuning.noteNames
+        val notes = tuning.noteNames.map(res::noteLabel)
         val inTuneColour = if (isSystemInDarkTheme()) Color(0xFF66BB6A) else Color(0xFF2E7D32)
         val target = state.targetString
 
@@ -271,7 +274,7 @@ private fun StringButtons(
             val description = buildString {
                 append(stringResource(R.string.string_number_note, stringNumber, note))
                 if (tuned) append(", ").append(stringResource(R.string.tuned))
-                if (locked) append(", ").append(stringResource(R.string.selected))
+                if (locked) append(", ").append(stringResource(R.string.string_selected))
             }
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Surface(
@@ -344,8 +347,8 @@ private fun needleDescription(state: TunerUiState): String {
     return when {
         !state.hasReading -> stringResource(R.string.status_waiting)
         state.inTune -> stringResource(R.string.in_tune)
-        state.cents < 0 -> stringResource(R.string.cents_flat, cents)
-        else -> stringResource(R.string.cents_sharp, cents)
+        state.cents < 0 -> pluralStringResource(R.plurals.cents_flat, cents, cents)
+        else -> pluralStringResource(R.plurals.cents_sharp, cents, cents)
     }
 }
 

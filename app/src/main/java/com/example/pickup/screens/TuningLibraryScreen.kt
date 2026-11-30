@@ -1,5 +1,8 @@
 package com.example.pickup.screens
 
+import com.example.pickup.components.tuningLabel
+import com.example.pickup.components.noteLabel
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -115,9 +118,9 @@ private fun TuningOfTheDayCard(tuning: TuningEntity, onTryIt: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             Text(stringResource(R.string.tuning_of_the_day), style = MaterialTheme.typography.labelMedium)
-            Text(tuning.name, style = MaterialTheme.typography.headlineSmall)
+            Text(LocalResources.current.tuningLabel(tuning.name), style = MaterialTheme.typography.headlineSmall)
             Text(
-                text = tuning.noteNames.joinToString("  "),
+                text = tuning.noteNames.joinToString("  ", transform = LocalResources.current::noteLabel),
                 style = MaterialTheme.typography.bodyMedium,
                 letterSpacing = 2.sp
             )
@@ -139,9 +142,9 @@ private fun TuningRow(tuning: TuningEntity, tried: Boolean, onClick: () -> Unit)
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(modifier = Modifier.weight(1f)) {
-            Text(tuning.name, style = MaterialTheme.typography.titleMedium)
+            Text(LocalResources.current.tuningLabel(tuning.name), style = MaterialTheme.typography.titleMedium)
             Text(
-                text = tuning.noteNames.joinToString("  "),
+                text = tuning.noteNames.joinToString("  ", transform = LocalResources.current::noteLabel),
                 style = MaterialTheme.typography.bodySmall,
                 letterSpacing = 2.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant

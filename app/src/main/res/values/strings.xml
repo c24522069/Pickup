@@ -26,6 +26,28 @@
     <string name="not_tried">Not tried</string>
     <string name="no_tunings_in_filter">No tunings here yet.</string>
 
+    <!-- Music names (see components/MusicNames.kt). Note letters are C D E F G A B. -->
+    <string-array name="note_letters">
+        <item>C</item>
+        <item>D</item>
+        <item>E</item>
+        <item>F</item>
+        <item>G</item>
+        <item>A</item>
+        <item>B</item>
+    </string-array>
+    <string name="scale_major">%1$s major</string>
+    <string name="scale_major_pentatonic">%1$s major pentatonic</string>
+    <string name="scale_minor_pentatonic">%1$s minor pentatonic</string>
+    <string name="scale_mixolydian">%1$s mixolydian</string>
+    <string name="tuning_standard">Standard</string>
+    <string name="tuning_drop_d">Drop D</string>
+    <string name="tuning_dadgad">DADGAD</string>
+    <string name="tuning_open_g">Open G</string>
+    <string name="tuning_open_d">Open D</string>
+    <string name="tuning_half_step_down">Half Step Down</string>
+    <string name="tuning_double_drop_d">Double Drop D</string>
+
     <!-- Tuning detail -->
     <string name="strings_low_to_high">Strings, low to high</string>
     <string name="string_number_note">String %1$d: %2$s</string>
@@ -54,10 +76,16 @@
     <string name="status_little_sharp">A little sharp, tune down</string>
     <string name="status_too_sharp">Too sharp, tune down</string>
     <string name="cents_and_hz">%1$+d cents · %2$.1f Hz</string>
-    <string name="cents_flat">%1$d cents flat</string>
-    <string name="cents_sharp">%1$d cents sharp</string>
+    <plurals name="cents_flat">
+        <item quantity="one">%d cent flat</item>
+        <item quantity="other">%d cents flat</item>
+    </plurals>
+    <plurals name="cents_sharp">
+        <item quantity="one">%d cent sharp</item>
+        <item quantity="other">%d cents sharp</item>
+    </plurals>
     <string name="tuned">tuned</string>
-    <string name="selected">selected</string>
+    <string name="string_selected">selected</string>
     <string name="listening">Listening. Pluck any string.</string>
     <string name="locked_to_string">Tuning string %1$d only. Tap it again for automatic.</string>
     <string name="mic_error">The microphone is not available. Close other apps using it and try again.</string>

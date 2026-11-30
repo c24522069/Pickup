@@ -7,6 +7,12 @@ plugins {
 
 android {
     namespace = "com.example.pickup"
+
+    // Lists English and Spanish under Settings > Apps > Pickup > Language
+    // Reference: https://developer.android.com/guide/topics/resources/app-languages#auto-localeconfig
+    androidResources {
+        generateLocaleConfig = true
+    }
     compileSdk {
         version = release(37) {
             minorApiLevel = 1

@@ -24,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -105,6 +106,7 @@ fun AppNavHost(
         viewModel(factory = PracticeLogViewModel.Factory(practiceRepository, tuningRepository))
 
     val context = LocalContext.current
+    val res = LocalResources.current
     val tunerViewModel: TunerViewModel =
         viewModel(factory = TunerViewModel.Factory(AudioInput(context.applicationContext)))
     val metronomeViewModel: MetronomeViewModel =
@@ -117,7 +119,7 @@ fun AppNavHost(
     // Show database errors in a snackbar, as in Lab 8's NotesApp
     LaunchedEffect(tuningError, practiceError) {
         (tuningError ?: practiceError)?.let {
-            snackbarHostState.showSnackbar(context.getString(it))
+            snackbarHostState.showSnackbar(res.getString(it))
             tuningViewModel.clearError()
             practiceViewModel.clearError()
         }

@@ -1,5 +1,9 @@
 package com.example.pickup.screens
 
+import com.example.pickup.components.tuningLabel
+import com.example.pickup.components.scaleLabel
+import com.example.pickup.components.noteLabel
+import androidx.compose.ui.platform.LocalResources
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
@@ -71,13 +75,14 @@ fun TuningDetailScreen(
     var selectedTab by rememberSaveable { mutableIntStateOf(0) }
 
     val current = tuning ?: return // still loading
+    val res = LocalResources.current
 
     Column(modifier = modifier.fillMaxSize().padding(16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
             }
-            Text(current.name, style = MaterialTheme.typography.headlineMedium)
+            Text(res.tuningLabel(current.name), style = MaterialTheme.typography.headlineMedium)
         }
 
         Text(
@@ -103,8 +108,8 @@ fun TuningDetailScreen(
         Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
             when (selectedTab) {
                 0 -> SongList(songs, onToggleFavourite = viewModel::toggleFavourite)
-                1 -> TextList(current.scaleList)
-                else -> TextList(current.progressionList.map { it.joinToString("  –  ") })
+                1 -> TextList(current.scaleList.map(res::scaleLabel))
+                else -> TextList(current.progressionList.map { it.joinToString("  –  ", transform = res::noteLabel) })
             }
         }
 
@@ -124,7 +129,7 @@ fun TuningDetailScreen(
 @Composable
 private fun StringNotesRow(tuning: TuningEntity) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        val notes = tuning.noteNames
+        val notes = tuning.noteNames.map(LocalResources.current::noteLabel)
         notes.forEachIndexed { index, note ->
             // Guitarists number strings from the high one, so the lowest is string 6
             val description = stringResource(R.string.string_number_note, notes.size - index, note)

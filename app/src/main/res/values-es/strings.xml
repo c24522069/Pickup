@@ -1,3 +1,145 @@
 <resources>
     <string name="app_name">Pickup</string>
+
+    <!-- Navegación inferior -->
+    <string name="nav_tunings">Afinaciones</string>
+    <string name="nav_tuner">Afinador</string>
+    <string name="nav_metronome">Metrónomo</string>
+    <string name="nav_log">Registro</string>
+
+    <!-- Compartido -->
+    <string name="back">Atrás</string>
+    <string name="cancel">Cancelar</string>
+    <string name="delete">Eliminar</string>
+    <string name="undo">Deshacer</string>
+    <string name="minutes_short">%1$d min</string>
+    <string name="error_save">No se pudo guardar el cambio. Inténtalo de nuevo.</string>
+
+    <!-- Biblioteca de afinaciones -->
+    <string name="tunings_title">Afinaciones</string>
+    <string name="tuning_of_the_day">Afinación del día</string>
+    <string name="try_it">Probarla</string>
+    <string name="filter_all">Todas</string>
+    <string name="filter_tried">Probadas</string>
+    <string name="filter_not_tried">Sin probar</string>
+    <string name="tried">Probada</string>
+    <string name="not_tried">Sin probar</string>
+    <string name="no_tunings_in_filter">Todavía no hay afinaciones aquí.</string>
+
+    <!-- Nombres musicales. Notación de solfeo: Do Re Mi Fa Sol La Si. -->
+    <string-array name="note_letters">
+        <item>Do</item>
+        <item>Re</item>
+        <item>Mi</item>
+        <item>Fa</item>
+        <item>Sol</item>
+        <item>La</item>
+        <item>Si</item>
+    </string-array>
+    <string name="scale_major">%1$s mayor</string>
+    <string name="scale_major_pentatonic">Pentatónica mayor de %1$s</string>
+    <string name="scale_minor_pentatonic">Pentatónica menor de %1$s</string>
+    <string name="scale_mixolydian">%1$s mixolidio</string>
+    <string name="tuning_standard">Estándar</string>
+    <string name="tuning_drop_d">Drop D (Re)</string>
+    <string name="tuning_dadgad">DADGAD</string>
+    <string name="tuning_open_g">Sol abierto</string>
+    <string name="tuning_open_d">Re abierto</string>
+    <string name="tuning_half_step_down">Medio tono abajo</string>
+    <string name="tuning_double_drop_d">Doble Drop D (Re)</string>
+
+    <!-- Detalle de afinación -->
+    <string name="strings_low_to_high">Cuerdas, de grave a aguda</string>
+    <string name="string_number_note">Cuerda %1$d: %2$s</string>
+    <string name="tab_songs">Canciones</string>
+    <string name="tab_scales">Escalas</string>
+    <string name="tab_chords">Acordes</string>
+    <string name="no_songs">Todavía no hay canciones para esta afinación.</string>
+    <string name="add_favourite">Añadir %1$s a favoritos</string>
+    <string name="remove_favourite">Quitar %1$s de favoritos</string>
+    <string name="find_tutorial">Buscar un tutorial de %1$s</string>
+    <string name="tutorial_search">%1$s %2$s clase de guitarra</string>
+    <string name="no_browser">No hay ninguna app para abrir el tutorial.</string>
+    <string name="tune_to_this">Afinar así</string>
+    <string name="log_practice">Registrar práctica</string>
+
+    <!-- Afinador y metrónomo -->
+    <string name="tuner_title">Afinador</string>
+    <string name="string_target">Cuerda %1$d · objetivo %2$.1f Hz</string>
+    <string name="pluck_any_string">Toca cualquier cuerda</string>
+    <string name="flat">Bajo</string>
+    <string name="in_tune">Afinado</string>
+    <string name="sharp">Alto</string>
+    <string name="status_waiting">Esperando una nota</string>
+    <string name="status_little_flat">Un poco bajo, sube</string>
+    <string name="status_too_flat">Demasiado bajo, sube</string>
+    <string name="status_little_sharp">Un poco alto, baja</string>
+    <string name="status_too_sharp">Demasiado alto, baja</string>
+    <string name="cents_and_hz">%1$+d cents · %2$.1f Hz</string>
+    <plurals name="cents_flat">
+        <item quantity="one">%d cent por debajo</item>
+        <item quantity="many">%d cents por debajo</item>
+        <item quantity="other">%d cents por debajo</item>
+    </plurals>
+    <plurals name="cents_sharp">
+        <item quantity="one">%d cent por encima</item>
+        <item quantity="many">%d cents por encima</item>
+        <item quantity="other">%d cents por encima</item>
+    </plurals>
+    <string name="tuned">afinada</string>
+    <string name="string_selected">seleccionada</string>
+    <string name="listening">Escuchando. Toca cualquier cuerda.</string>
+    <string name="locked_to_string">Afinando solo la cuerda %1$d. Tócala otra vez para el modo automático.</string>
+    <string name="mic_error">El micrófono no está disponible. Cierra otras apps que lo usen e inténtalo de nuevo.</string>
+    <string name="mic_needed_title">Se necesita el micrófono</string>
+    <string name="mic_needed_body">Pickup escucha tu guitarra para decirte si cada cuerda está afinada. No se graba ni se guarda nada.</string>
+    <string name="mic_denied_body">El acceso al micrófono está desactivado. Puedes activarlo en Ajustes.</string>
+    <string name="allow_microphone">Permitir micrófono</string>
+    <string name="open_settings">Abrir ajustes</string>
+    <string name="metronome_title">Metrónomo</string>
+    <string name="bpm">PPM</string>
+    <string name="bpm_description">%1$d pulsos por minuto</string>
+    <string name="tempo">Tempo</string>
+    <string name="slower">Más lento</string>
+    <string name="faster">Más rápido</string>
+    <string name="tap_tempo">Marcar tempo</string>
+    <string name="tap_tempo_hint">Toca al ritmo de una canción para fijar su tempo.</string>
+    <string name="beats_per_bar">Pulsos por compás</string>
+    <string name="click_sound">Sonido de clic</string>
+    <string name="vibrate_on_beat">Vibrar en cada pulso</string>
+    <string name="no_vibration">Este dispositivo no puede vibrar.</string>
+    <string name="start">Iniciar</string>
+    <string name="stop">Detener</string>
+
+    <!-- Registro de práctica -->
+    <string name="log_title">Registro de práctica</string>
+    <string name="stat_this_week">esta semana</string>
+    <string name="hours_minutes">%1$d h %2$d min</string>
+    <plurals name="streak_days">
+        <item quantity="one">%d día</item>
+        <item quantity="many">%d días</item>
+        <item quantity="other">%d días</item>
+    </plurals>
+    <string name="stat_in_a_row">seguidos</string>
+    <string name="today">Hoy</string>
+    <string name="yesterday">Ayer</string>
+    <string name="free_play">Práctica libre</string>
+    <string name="no_sessions">Todavía no hay prácticas. Toca + para añadir tu primera sesión.</string>
+    <string name="add_session">Añadir sesión de práctica</string>
+    <string name="session_deleted">Sesión eliminada</string>
+
+    <!-- Añadir / editar sesión -->
+    <string name="new_session">Nueva sesión</string>
+    <string name="edit_session">Editar sesión</string>
+    <string name="close">Cerrar</string>
+    <string name="label_tuning">Afinación</string>
+    <string name="label_song">Canción</string>
+    <string name="label_date">Fecha</string>
+    <string name="choose_date">Elegir fecha</string>
+    <string name="ok">Aceptar</string>
+    <string name="how_long">¿Cuánto tiempo?</string>
+    <string name="notes_optional">Notas (opcional)</string>
+    <string name="save_session">Guardar sesión</string>
+    <string name="delete_session">Eliminar sesión</string>
+    <string name="delete_session_question">¿Eliminar esta sesión? No se puede deshacer.</string>
 </resources>

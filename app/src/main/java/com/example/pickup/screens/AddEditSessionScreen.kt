@@ -1,5 +1,7 @@
 package com.example.pickup.screens
 
+import com.example.pickup.components.tuningLabel
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
@@ -72,6 +74,7 @@ fun AddEditSessionScreen(
     onClose: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val res = LocalResources.current
     val tunings by tuningViewModel.tunings.collectAsStateWithLifecycle(initialValue = emptyList())
     val allSongs by tuningViewModel.songs.collectAsStateWithLifecycle(initialValue = emptyList())
 
@@ -133,9 +136,9 @@ fun AddEditSessionScreen(
         // Dropdowns instead of typing, as the design asks
         DropdownField(
             label = stringResource(R.string.label_tuning),
-            selectedText = selectedTuning?.name ?: "",
+            selectedText = selectedTuning?.let { res.tuningLabel(it.name) } ?: "",
             options = tunings,
-            optionText = { it.name },
+            optionText = { res.tuningLabel(it.name) },
             onOptionSelected = {
                 if (it.id != selectedTuning?.id) songId = null // old song belongs to another tuning
                 tuningId = it.id
