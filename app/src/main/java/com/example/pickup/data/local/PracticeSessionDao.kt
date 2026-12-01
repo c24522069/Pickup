@@ -1,5 +1,7 @@
 package com.example.pickup.data.local
 
+// Reference: GenAi see prompt(s) (4) in report (AI_LOG.txt)
+
 import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Insert

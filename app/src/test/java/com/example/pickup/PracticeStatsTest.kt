@@ -1,5 +1,7 @@
 package com.example.pickup
 
+// Reference: GenAi see prompt(s) (6) in report (AI_LOG.txt)
+
 import com.example.pickup.data.local.PracticeSessionEntity
 import com.example.pickup.viewmodel.calculateStats
 import com.example.pickup.viewmodel.dateToMillis

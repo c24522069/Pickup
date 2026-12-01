@@ -1,5 +1,7 @@
 package com.example.pickup.components
 
+// Reference: GenAi see prompt(s) (6) in report (AI_LOG.txt)
+
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api

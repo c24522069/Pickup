@@ -1,7 +1,11 @@
 package com.example.pickup.data.local
 
+// Reference: GenAi see prompt(s) (4) in report (AI_LOG.txt)
+
 // Starting content, inserted once when the database is first created.
 // The ids are fixed here so each song can point at its tuning.
+// Tuning columns: id, name, the six string notes (low to high), scales and chord
+// progressions (each list separated by ";"). Song columns: id, title, artist, tuning id.
 object SeedData {
     val tunings = listOf(
         TuningEntity(1, "Standard", "E2 A2 D3 G3 B3 E4", "E minor pentatonic;G major", "G D Em C;Am F C G"),

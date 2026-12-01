@@ -1,5 +1,7 @@
 package com.example.pickup
 
+// Reference: GenAi see prompt(s) (7) in report (AI_LOG.txt)
+
 import com.example.pickup.audio.AudioInput
 import com.example.pickup.audio.NoteFrequency
 import com.example.pickup.audio.PitchDetector

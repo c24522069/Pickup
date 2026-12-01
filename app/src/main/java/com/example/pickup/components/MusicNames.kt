@@ -1,5 +1,7 @@
 package com.example.pickup.components
 
+// Reference: GenAi see prompt(s) (11) in report (AI_LOG.txt)
+
 import android.content.res.Resources
 import com.example.pickup.R
 

@@ -1,5 +1,7 @@
 package com.example.pickup
 
+// Reference: GenAi see prompt(s) (10) in report (AI_LOG.txt)
+
 import com.example.pickup.viewmodel.tempoFromTaps
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull

@@ -1,5 +1,7 @@
 package com.example.pickup.screens
 
+// Reference: GenAi see prompt(s) (6, 10, 12, 13) in report (AI_LOG.txt)
+
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.heading

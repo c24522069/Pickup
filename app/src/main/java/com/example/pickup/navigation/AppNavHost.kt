@@ -1,5 +1,7 @@
 package com.example.pickup.navigation
 
+// Reference: GenAi see prompt(s) (6, 7, 10, 11) in report (AI_LOG.txt)
+
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding

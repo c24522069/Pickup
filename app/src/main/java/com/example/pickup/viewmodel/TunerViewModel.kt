@@ -1,5 +1,7 @@
 package com.example.pickup.viewmodel
 
+// Reference: GenAi see prompt(s) (7) in report (AI_LOG.txt)
+
 import android.Manifest
 import androidx.annotation.RequiresPermission
 import androidx.lifecycle.ViewModel

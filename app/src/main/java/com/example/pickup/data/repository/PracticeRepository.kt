@@ -1,5 +1,7 @@
 package com.example.pickup.data.repository
 
+// Reference: GenAi see prompt(s) (4) in report (AI_LOG.txt)
+
 import com.example.pickup.data.local.PracticeSessionDao
 import com.example.pickup.data.local.PracticeSessionEntity
 import kotlinx.coroutines.flow.Flow

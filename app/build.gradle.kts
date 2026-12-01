@@ -1,3 +1,4 @@
+// Reference: GenAi see prompt(s) (4, 6, 11) in report (AI_LOG.txt)
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)

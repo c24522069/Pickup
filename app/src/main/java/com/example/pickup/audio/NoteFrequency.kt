@@ -1,5 +1,7 @@
 package com.example.pickup.audio
 
+// Reference: GenAi see prompt(s) (7) in report (AI_LOG.txt)
+
 import kotlin.math.log2
 import kotlin.math.pow
 

@@ -6,4 +6,5 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
+// Material 3's default text styles, as exported by Material Theme Builder
 val AppTypography = Typography()

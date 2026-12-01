@@ -1,5 +1,7 @@
 package com.example.pickup.data.local
 
+// Reference: GenAi see prompt(s) (4) in report (AI_LOG.txt)
+
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index

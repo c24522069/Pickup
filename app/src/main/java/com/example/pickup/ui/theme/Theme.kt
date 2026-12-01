@@ -263,7 +263,7 @@ fun PickupTheme(
     content: @Composable() () -> Unit
 ) {
   val context = LocalContext.current
-  // 0 = standard, 0.5 = medium, 1 = high. Read when the app starts.
+  // The phone's contrast setting: 0 = standard, 0.5 = medium, 1 = high
   val contrast = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
       context.getSystemService(UiModeManager::class.java).contrast
   } else 0f
@@ -276,6 +276,7 @@ fun PickupTheme(
       // Theme Builder exports medium and high contrast versions of the colours,
       // so use them when that setting is turned up.
       // Reference: https://developer.android.com/reference/android/app/UiModeManager#getContrast()
+      // Reference: GenAi see prompt(s) (12) in report (AI_LOG.txt)
       contrast >= 1f -> if (darkTheme) highContrastDarkColorScheme else highContrastLightColorScheme
       contrast >= 0.5f -> if (darkTheme) mediumContrastDarkColorScheme else mediumContrastLightColorScheme
       darkTheme -> darkScheme

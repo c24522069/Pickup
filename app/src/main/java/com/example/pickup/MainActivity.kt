@@ -1,5 +1,7 @@
 package com.example.pickup
 
+// Reference: GenAi see prompt(s) (4, 6) in report (AI_LOG.txt)
+
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent

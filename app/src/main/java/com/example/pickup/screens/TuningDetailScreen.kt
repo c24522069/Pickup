@@ -1,5 +1,7 @@
 package com.example.pickup.screens
 
+// Reference: GenAi see prompt(s) (6, 11, 12) in report (AI_LOG.txt)
+
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import com.example.pickup.components.tuningLabel

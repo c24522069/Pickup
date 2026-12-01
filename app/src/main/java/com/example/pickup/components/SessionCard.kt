@@ -1,5 +1,7 @@
 package com.example.pickup.components
 
+// Reference: GenAi see prompt(s) (6, 11) in report (AI_LOG.txt)
+
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column

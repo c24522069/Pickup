@@ -1,5 +1,7 @@
 package com.example.pickup.components
 
+// Reference: GenAi see prompt(s) (7) in report (AI_LOG.txt)
+
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState

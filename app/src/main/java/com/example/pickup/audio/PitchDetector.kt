@@ -1,5 +1,7 @@
 package com.example.pickup.audio
 
+// Reference: GenAi see prompt(s) (7) in report (AI_LOG.txt)
+
 import kotlin.math.sqrt
 
 // Finds the pitch (in Hz) of a block of microphone samples using the YIN

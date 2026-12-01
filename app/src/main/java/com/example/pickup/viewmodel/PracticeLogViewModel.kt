@@ -1,5 +1,7 @@
 package com.example.pickup.viewmodel
 
+// Reference: GenAi see prompt(s) (6) in report (AI_LOG.txt)
+
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
