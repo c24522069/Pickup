@@ -51,6 +51,7 @@
     <!-- Detalle de afinación -->
     <string name="strings_low_to_high">Cuerdas, de grave a aguda</string>
     <string name="string_number_note">Cuerda %1$d: %2$s</string>
+    <string name="open_tuning">abrir afinación</string>
     <string name="tab_songs">Canciones</string>
     <string name="tab_scales">Escalas</string>
     <string name="tab_chords">Acordes</string>
@@ -99,6 +100,11 @@
     <string name="metronome_title">Metrónomo</string>
     <string name="bpm">PPM</string>
     <string name="bpm_description">%1$d pulsos por minuto</string>
+    <plurals name="beats_in_bar">
+        <item quantity="one">%d pulso por compás</item>
+        <item quantity="many">%d pulsos por compás</item>
+        <item quantity="other">%d pulsos por compás</item>
+    </plurals>
     <string name="tempo">Tempo</string>
     <string name="slower">Más lento</string>
     <string name="faster">Más rápido</string>
@@ -138,6 +144,11 @@
     <string name="choose_date">Elegir fecha</string>
     <string name="ok">Aceptar</string>
     <string name="how_long">¿Cuánto tiempo?</string>
+    <plurals name="minutes_spoken">
+        <item quantity="one">%d minuto</item>
+        <item quantity="many">%d minutos</item>
+        <item quantity="other">%d minutos</item>
+    </plurals>
     <string name="notes_optional">Notas (opcional)</string>
     <string name="save_session">Guardar sesión</string>
     <string name="delete_session">Eliminar sesión</string>

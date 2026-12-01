@@ -1,5 +1,10 @@
 package com.example.pickup.screens
 
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import com.example.pickup.components.tuningLabel
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -124,7 +129,7 @@ fun AddEditSessionScreen(
             Text(
                 text = stringResource(if (sessionId == null) R.string.new_session else R.string.edit_session),
                 style = MaterialTheme.typography.headlineMedium,
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.weight(1f).semantics { heading() }
             )
             if (sessionId != null) {
                 IconButton(onClick = { confirmDelete = true }) {
@@ -178,6 +183,8 @@ fun AddEditSessionScreen(
                 }
         )
 
+        val howLong = stringResource(R.string.how_long)
+        val minutesSpoken = pluralStringResource(R.plurals.minutes_spoken, minutes.roundToInt(), minutes.roundToInt())
         Column {
             Row {
                 Text(stringResource(R.string.how_long), modifier = Modifier.weight(1f))
@@ -191,7 +198,12 @@ fun AddEditSessionScreen(
                 value = minutes,
                 onValueChange = { minutes = it },
                 valueRange = 5f..120f,
-                steps = 22
+                steps = 22,
+                // Read as "How long? 25 minutes" instead of a percentage
+                modifier = Modifier.semantics {
+                    contentDescription = howLong
+                    stateDescription = minutesSpoken
+                }
             )
         }
 

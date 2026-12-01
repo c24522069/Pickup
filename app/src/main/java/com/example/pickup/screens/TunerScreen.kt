@@ -1,5 +1,7 @@
 package com.example.pickup.screens
 
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.heading
 import com.example.pickup.components.tuningLabel
 import com.example.pickup.components.noteLabel
 import androidx.compose.ui.platform.LocalResources
@@ -142,7 +144,8 @@ fun TunerScreen(
         Text(
             stringResource(R.string.tuner_title),
             style = MaterialTheme.typography.headlineMedium,
-            modifier = Modifier.fillMaxWidth()
+            // Marked as a heading so TalkBack users can jump between screen titles
+            modifier = Modifier.fillMaxWidth().semantics { heading() }
         )
         // Full width so longer translated names (e.g. "Medio tono abajo") fit
         DropdownField(
@@ -174,7 +177,11 @@ fun TunerScreen(
         }
 
         val notes = tuning.noteNames.map(res::noteLabel)
-        val inTuneColour = if (isSystemInDarkTheme()) Color(0xFF66BB6A) else Color(0xFF2E7D32)
+        // The light green in dark mode is too bright for white text (about 2:1),
+        // so text on it is black there. Both pairs pass the 4.5:1 contrast guideline.
+        val dark = isSystemInDarkTheme()
+        val inTuneColour = if (dark) Color(0xFF66BB6A) else Color(0xFF2E7D32)
+        val onInTuneColour = if (dark) Color.Black else Color.White
         val target = state.targetString
 
         // "String 5 · target 110 Hz": guitarists count strings from the high one
@@ -219,7 +226,7 @@ fun TunerScreen(
         Surface(
             shape = MaterialTheme.shapes.extraLarge,
             color = if (state.inTune) inTuneColour else MaterialTheme.colorScheme.secondaryContainer,
-            contentColor = if (state.inTune) Color.White else MaterialTheme.colorScheme.onSecondaryContainer,
+            contentColor = if (state.inTune) onInTuneColour else MaterialTheme.colorScheme.onSecondaryContainer,
             modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
         ) {
             Text(
@@ -239,6 +246,7 @@ fun TunerScreen(
             notes = notes,
             state = state,
             inTuneColour = inTuneColour,
+            onInTuneColour = onInTuneColour,
             onToggle = tunerViewModel::toggleStringLock
         )
 
@@ -263,6 +271,7 @@ private fun StringButtons(
     notes: List<String>,
     state: TunerUiState,
     inTuneColour: Color,
+    onInTuneColour: Color,
     onToggle: (Int) -> Unit
 ) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -286,7 +295,7 @@ private fun StringButtons(
                         else -> MaterialTheme.colorScheme.surface
                     },
                     contentColor = when {
-                        tuned -> Color.White
+                        tuned -> onInTuneColour
                         current -> MaterialTheme.colorScheme.onPrimary
                         else -> MaterialTheme.colorScheme.onSurface
                     },
@@ -306,7 +315,12 @@ private fun StringButtons(
                         Text(text = note, style = MaterialTheme.typography.titleMedium)
                     }
                 }
-                Text("$stringNumber", style = MaterialTheme.typography.labelSmall)
+                // The button already says the string number, so TalkBack skips this
+                Text(
+                    "$stringNumber",
+                    style = MaterialTheme.typography.labelSmall,
+                    modifier = Modifier.clearAndSetSemantics { }
+                )
             }
         }
     }

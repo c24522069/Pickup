@@ -1,5 +1,7 @@
 package com.example.pickup.screens
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import com.example.pickup.components.tuningLabel
 import com.example.pickup.components.noteLabel
 import androidx.compose.ui.platform.LocalResources
@@ -70,7 +72,11 @@ fun TuningLibraryScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item {
-            Text(stringResource(R.string.tunings_title), style = MaterialTheme.typography.headlineMedium)
+            Text(
+                stringResource(R.string.tunings_title),
+                style = MaterialTheme.typography.headlineMedium,
+                modifier = Modifier.semantics { heading() }
+            )
         }
 
         if (tuningOfTheDay != null) {
@@ -137,7 +143,8 @@ private fun TuningRow(tuning: TuningEntity, tried: Boolean, onClick: () -> Unit)
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 56.dp) // comfortably above the 48dp touch target
-            .clickable(onClick = onClick)
+            // TalkBack says "double tap to open tuning"
+            .clickable(onClickLabel = stringResource(R.string.open_tuning), onClick = onClick)
             .padding(vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {

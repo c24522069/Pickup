@@ -1,5 +1,7 @@
 package com.example.pickup.screens
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -83,7 +85,13 @@ fun PracticeLogScreen(
             contentPadding = PaddingValues(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 88.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            item { Text(stringResource(R.string.log_title), style = MaterialTheme.typography.headlineMedium) }
+            item {
+                Text(
+                    stringResource(R.string.log_title),
+                    style = MaterialTheme.typography.headlineMedium,
+                    modifier = Modifier.semantics { heading() }
+                )
+            }
             item { StatsRow(stats) }
 
             if (items.isEmpty()) {
@@ -95,7 +103,8 @@ fun PracticeLogScreen(
                     Text(
                         text = dayLabel(day),
                         style = MaterialTheme.typography.labelLarge,
-                        modifier = Modifier.padding(top = 8.dp)
+                        // Day labels are headings so TalkBack can skip from day to day
+                        modifier = Modifier.padding(top = 8.dp).semantics { heading() }
                     )
                 }
                 items(sessions, key = { it.session.id }) { item ->
@@ -135,7 +144,8 @@ private fun StatsRow(stats: PracticeStats) {
 
 @Composable
 private fun StatCard(value: String, label: String, modifier: Modifier = Modifier) {
-    Card(modifier = modifier) {
+    // Read as one item ("3 days, in a row") instead of two
+    Card(modifier = modifier.semantics(mergeDescendants = true) { }) {
         Column(modifier = Modifier.padding(12.dp)) {
             Text(value, style = MaterialTheme.typography.titleLarge)
             Text(label, style = MaterialTheme.typography.bodySmall)

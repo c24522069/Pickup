@@ -1,5 +1,6 @@
 package com.example.pickup.ui.theme
 import android.app.Activity
+import android.app.UiModeManager
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
@@ -261,12 +262,22 @@ fun PickupTheme(
     dynamicColor: Boolean = false,
     content: @Composable() () -> Unit
 ) {
+  val context = LocalContext.current
+  // 0 = standard, 0.5 = medium, 1 = high. Read when the app starts.
+  val contrast = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+      context.getSystemService(UiModeManager::class.java).contrast
+  } else 0f
   val colorScheme = when {
       dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-          val context = LocalContext.current
           if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
       }
       
+      // Android 14+ lets the user raise contrast in Settings > Accessibility.
+      // Theme Builder exports medium and high contrast versions of the colours,
+      // so use them when that setting is turned up.
+      // Reference: https://developer.android.com/reference/android/app/UiModeManager#getContrast()
+      contrast >= 1f -> if (darkTheme) highContrastDarkColorScheme else highContrastLightColorScheme
+      contrast >= 0.5f -> if (darkTheme) mediumContrastDarkColorScheme else mediumContrastLightColorScheme
       darkTheme -> darkScheme
       else -> lightScheme
   }

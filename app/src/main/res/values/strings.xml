@@ -51,6 +51,7 @@
     <!-- Tuning detail -->
     <string name="strings_low_to_high">Strings, low to high</string>
     <string name="string_number_note">String %1$d: %2$s</string>
+    <string name="open_tuning">open tuning</string>
     <string name="tab_songs">Songs</string>
     <string name="tab_scales">Scales</string>
     <string name="tab_chords">Chords</string>
@@ -97,6 +98,10 @@
     <string name="metronome_title">Metronome</string>
     <string name="bpm">BPM</string>
     <string name="bpm_description">%1$d beats per minute</string>
+    <plurals name="beats_in_bar">
+        <item quantity="one">%d beat per bar</item>
+        <item quantity="other">%d beats per bar</item>
+    </plurals>
     <string name="tempo">Tempo</string>
     <string name="slower">Slower</string>
     <string name="faster">Faster</string>
@@ -135,6 +140,10 @@
     <string name="choose_date">Choose date</string>
     <string name="ok">OK</string>
     <string name="how_long">How long?</string>
+    <plurals name="minutes_spoken">
+        <item quantity="one">%d minute</item>
+        <item quantity="other">%d minutes</item>
+    </plurals>
     <string name="notes_optional">Notes (optional)</string>
     <string name="save_session">Save session</string>
     <string name="delete_session">Delete session</string>

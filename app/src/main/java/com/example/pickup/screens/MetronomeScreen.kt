@@ -1,5 +1,8 @@
 package com.example.pickup.screens
 
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
@@ -86,7 +89,7 @@ fun MetronomeScreen(viewModel: MetronomeViewModel, modifier: Modifier = Modifier
         Text(
             stringResource(R.string.metronome_title),
             style = MaterialTheme.typography.headlineMedium,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth().semantics { heading() }
         )
 
         // Big tempo number, read out as one phrase, e.g. "100 beats per minute"
@@ -114,7 +117,13 @@ fun MetronomeScreen(viewModel: MetronomeViewModel, modifier: Modifier = Modifier
                 modifier = Modifier
                     .weight(1f)
                     .padding(horizontal = 8.dp)
-                    .semantics { contentDescription = tempoLabel }
+                    // TalkBack reads a slider as a percentage by default, so
+                    // give it the tempo in words instead.
+                    // Reference: https://developer.android.com/develop/ui/compose/accessibility/semantics
+                    .semantics {
+                        contentDescription = tempoLabel
+                        stateDescription = bpmDescription
+                    }
             )
             FilledTonalIconButton(onClick = { viewModel.changeBpm(1) }) {
                 Icon(Icons.Filled.Add, contentDescription = stringResource(R.string.faster))
@@ -138,7 +147,10 @@ fun MetronomeScreen(viewModel: MetronomeViewModel, modifier: Modifier = Modifier
             Text(stringResource(R.string.beats_per_bar), style = MaterialTheme.typography.labelLarge)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 BAR_LENGTHS.forEach { beats ->
+                    // Read as "3 beats per bar" instead of just "3"
+                    val chipDescription = pluralStringResource(R.plurals.beats_in_bar, beats, beats)
                     FilterChip(
+                        modifier = Modifier.semantics { contentDescription = chipDescription },
                         selected = state.beatsPerBar == beats,
                         onClick = { viewModel.setBeatsPerBar(beats) },
                         label = { Text("$beats") }

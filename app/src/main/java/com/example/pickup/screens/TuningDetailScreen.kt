@@ -1,5 +1,7 @@
 package com.example.pickup.screens
 
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.heading
 import com.example.pickup.components.tuningLabel
 import com.example.pickup.components.scaleLabel
 import com.example.pickup.components.noteLabel
@@ -82,7 +84,11 @@ fun TuningDetailScreen(
             IconButton(onClick = onBack) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
             }
-            Text(res.tuningLabel(current.name), style = MaterialTheme.typography.headlineMedium)
+            Text(
+                res.tuningLabel(current.name),
+                style = MaterialTheme.typography.headlineMedium,
+                modifier = Modifier.semantics { heading() }
+            )
         }
 
         Text(
@@ -136,7 +142,8 @@ private fun StringNotesRow(tuning: TuningEntity) {
             OutlinedCard(
                 modifier = Modifier
                     .weight(1f)
-                    .semantics { contentDescription = description }
+                    // Replaces the note text, so each box is read once as "String 6: E"
+                    .clearAndSetSemantics { contentDescription = description }
             ) {
                 Text(
                     text = note,
