@@ -3,6 +3,7 @@ package com.example.pickup.screens
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.heading
+import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
@@ -66,15 +67,22 @@ fun MetronomeScreen(viewModel: MetronomeViewModel, modifier: Modifier = Modifier
 
     // Stop the clicks when leaving the tab or the app. Same lifecycle pattern
     // as RegisterSensors (Lab 10), but only the stop side is needed.
+    // Rotating also stops and rebuilds the activity, so isChangingConfigurations
+    // is checked to keep the metronome playing through a rotation.
+    // Reference: https://developer.android.com/reference/android/app/Activity#isChangingConfigurations()
     val owner = LocalLifecycleOwner.current
+    val activity = LocalActivity.current
     DisposableEffect(owner) {
+        val stopUnlessRotating = {
+            if (activity?.isChangingConfigurations != true) viewModel.stop()
+        }
         val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_STOP) viewModel.stop()
+            if (event == Lifecycle.Event.ON_STOP) stopUnlessRotating()
         }
         owner.lifecycle.addObserver(observer)
         onDispose {
             owner.lifecycle.removeObserver(observer)
-            viewModel.stop()
+            stopUnlessRotating()
         }
     }
 
